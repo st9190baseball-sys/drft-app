@@ -29,8 +29,22 @@ export default function Home() {
 
     const selectTeam = async (team: string) => {
         // alert(`playerName=${playerName}`);
-        const teamId =
-            team === "阪神" ? "hanshin" : "";
+        const teamIds: Record<string, string> = {
+            阪神: "hanshin",
+            巨人: "giants",
+            DeNA: "baystars",
+            広島: "carp",
+            ヤクルト: "swallows",
+            中日: "dragons",
+            ソフトバンク: "hawks",
+            日本ハム: "fighters",
+            ロッテ: "marines",
+            楽天: "eagles",
+            オリックス: "buffaloes",
+            西武: "lions",
+        };
+
+        const teamId = teamIds[team];
 
         if (!teamId) return;
 
@@ -76,16 +90,13 @@ export default function Home() {
                 // liff.login();
                 // return;
 
-                // const profile = await liff.getProfile();
+                const profile = await liff.getProfile();
 
-                // setName(profile.displayName);
-                // setPlayerName(profile.displayName);
+                setName(profile.displayName);
+                setPlayerName(profile.displayName);
 
-                setName("テストユーザー");
-                setPlayerName("テストユーザー");
-
-                // setName("Firestoreテスト");
-
+                // setName("テストユーザー");
+                // setPlayerName("テストユーザー");
 
                 const snap = await getDoc(
                     doc(db, "rooms", "room001", "teams", "hanshin")
