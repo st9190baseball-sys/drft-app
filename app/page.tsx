@@ -28,7 +28,7 @@ export default function Home() {
     const [selectedTeam, setSelectedTeam] = useState("");
 
     const selectTeam = async (team: string) => {
-        alert(`playerName=${playerName}`);
+        // alert(`playerName=${playerName}`);
         const teamId =
             team === "阪神" ? "hanshin" : "";
 
@@ -52,7 +52,9 @@ export default function Home() {
             }
         );
 
-        alert(`${team}を選択しました`);
+        // alert(`${team}を選択しました`);
+        console.log("playerName=", playerName);
+        console.log("team=", team);
 
         setSelectedTeam(team);
     };
@@ -74,10 +76,13 @@ export default function Home() {
                 // liff.login();
                 // return;
 
-                const profile = await liff.getProfile();
+                // const profile = await liff.getProfile();
 
-                setName(profile.displayName);
-                setPlayerName(profile.displayName);
+                // setName(profile.displayName);
+                // setPlayerName(profile.displayName);
+
+                setName("テストユーザー");
+                setPlayerName("テストユーザー");
 
                 // setName("Firestoreテスト");
 
