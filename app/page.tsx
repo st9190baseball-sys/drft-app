@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import liff from "@line/liff";
 import { db } from "../lib/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
+
 
 const teams = [
     "阪神",
@@ -20,9 +21,28 @@ const teams = [
     "西武",
 ];
 
+
 export default function Home() {
     const [name, setName] = useState("読み込み中...");
     const [selectedTeam, setSelectedTeam] = useState("");
+
+    const selectTeam = async (team: string) => {
+        const teamId =
+            team === "阪神" ? "hanshin" : "";
+
+        if (!teamId) return;
+
+        await updateDoc(
+            doc(db, "rooms", "room001", "teams", teamId),
+            {
+                owner: "テストユーザー",
+            }
+        );
+
+        alert(`${team}を選択しました`);
+
+        setSelectedTeam(team);
+    };
 
     useEffect(() => {
         const init = async () => {
@@ -79,7 +99,7 @@ export default function Home() {
                 {teams.map((team) => (
                     <button
                         key={team}
-                        onClick={() => setSelectedTeam(team)}
+                        onClick={() => selectTeam(team)}
                         className={`rounded-lg p-3 text-white font-bold ${selectedTeam === team
                                 ? "bg-blue-700"
                                 : "bg-blue-500"
