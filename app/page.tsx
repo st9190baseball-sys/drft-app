@@ -3,14 +3,30 @@
 import { useEffect, useState } from "react";
 import liff from "@line/liff";
 
+const teams = [
+    "阪神",
+    "巨人",
+    "DeNA",
+    "広島",
+    "ヤクルト",
+    "中日",
+    "ソフトバンク",
+    "日本ハム",
+    "ロッテ",
+    "楽天",
+    "オリックス",
+    "西武",
+];
+
 export default function Home() {
     const [name, setName] = useState("読み込み中...");
+    const [selectedTeam, setSelectedTeam] = useState("");
 
     useEffect(() => {
         const init = async () => {
             try {
                 await liff.init({
-                    liffId: "2012469942-7MrefMzo"
+                    liffId: "2012469942-7MrefMzo",
                 });
 
                 if (!liff.isLoggedIn()) {
@@ -19,9 +35,7 @@ export default function Home() {
                 }
 
                 const profile = await liff.getProfile();
-
                 setName(profile.displayName);
-
             } catch (err) {
                 console.error(err);
 
@@ -37,14 +51,41 @@ export default function Home() {
     }, []);
 
     return (
-        <main className="p-8">
-            <h1 className="text-3xl font-bold">
+        <main className="min-h-screen p-6">
+            <h1 className="text-3xl font-bold mb-4">
                 12球団ドラフト会議
             </h1>
 
-            <p className="mt-4">
+            <p className="mb-6">
                 参加者: {name}
             </p>
+
+            <h2 className="text-xl font-bold mb-3">
+                担当球団を選択
+            </h2>
+
+            <div className="grid grid-cols-2 gap-3">
+                {teams.map((team) => (
+                    <button
+                        key={team}
+                        onClick={() => setSelectedTeam(team)}
+                        className={`rounded-lg p-3 text-white font-bold ${selectedTeam === team
+                                ? "bg-blue-700"
+                                : "bg-blue-500"
+                            }`}
+                    >
+                        {team}
+                    </button>
+                ))}
+            </div>
+
+            {selectedTeam && (
+                <div className="mt-6 rounded-lg border p-4">
+                    <p className="font-bold">
+                        選択球団: {selectedTeam}
+                    </p>
+                </div>
+            )}
         </main>
     );
 }
