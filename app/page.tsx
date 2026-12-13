@@ -34,6 +34,17 @@ export default function Home() {
 
         if (!teamId) return;
 
+        const snap = await getDoc(
+            doc(db, "rooms", "room001", "teams", "hanshin")
+        );
+
+        const data = snap.data();
+
+        if (data?.owner) {
+            alert("阪神は既に選択されています");
+            return;
+        }
+
         await updateDoc(
             doc(db, "rooms", "room001", "teams", teamId),
             {
@@ -57,6 +68,11 @@ export default function Home() {
                     liff.login();
                     return;
                 }
+
+                // // 追加
+                // await liff.logout();
+                // liff.login();
+                // return;
 
                 const profile = await liff.getProfile();
 
