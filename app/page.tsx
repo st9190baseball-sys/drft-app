@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import liff from "@line/liff";
+import { db } from "../lib/firebase";
+import { doc, getDoc } from "firebase/firestore";
 
 const teams = [
     "阪神",
@@ -34,8 +36,17 @@ export default function Home() {
                     return;
                 }
 
-                const profile = await liff.getProfile();
-                setName(profile.displayName);
+                // const profile = await liff.getProfile();
+                // setName(profile.displayName);
+                setName("Firestoreテスト");
+
+
+                const snap = await getDoc(
+                    doc(db, "rooms", "room001", "teams", "hanshin")
+                );
+                alert(JSON.stringify(snap.data()));
+                // console.log("Firestore", snap.data());
+
             } catch (err) {
                 console.error(err);
 
