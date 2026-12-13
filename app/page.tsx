@@ -24,6 +24,7 @@ const teams = [
 
 export default function Home() {
     const [name, setName] = useState("読み込み中...");
+    const [playerName, setPlayerName] = useState("");
     const [selectedTeam, setSelectedTeam] = useState("");
 
     const selectTeam = async (team: string) => {
@@ -35,7 +36,7 @@ export default function Home() {
         await updateDoc(
             doc(db, "rooms", "room001", "teams", teamId),
             {
-                owner: "テストユーザー",
+                owner: playerName,
             }
         );
 
@@ -56,9 +57,12 @@ export default function Home() {
                     return;
                 }
 
-                // const profile = await liff.getProfile();
-                // setName(profile.displayName);
-                setName("Firestoreテスト");
+                const profile = await liff.getProfile();
+
+                setName(profile.displayName);
+                setPlayerName(profile.displayName);
+
+                // setName("Firestoreテスト");
 
 
                 const snap = await getDoc(
