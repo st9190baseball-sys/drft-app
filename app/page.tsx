@@ -28,6 +28,7 @@ export default function Home() {
     const [selectedTeam, setSelectedTeam] = useState("");
 
     const selectTeam = async (team: string) => {
+        alert(`playerName=${playerName}`);
         const teamId =
             team === "阪神" ? "hanshin" : "";
 
@@ -93,6 +94,10 @@ export default function Home() {
 
             <p className="mb-6">
                 参加者: {name}
+            </p>
+
+            <p className="mb-6">
+                playerName: {playerName}
             </p>
 
             <h2 className="text-xl font-bold mb-3">
