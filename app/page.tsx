@@ -1,19 +1,44 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import liff from "@line/liff";
+
 export default function Home() {
+    const [name, setName] = useState("読み込み中...");
+
+    useEffect(() => {
+        const init = async () => {
+            try {
+                await liff.init({
+                    liffId: "2012469942-7MrefMzo"
+                });
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+
+                const profile = await liff.getProfile();
+
+                setName(profile.displayName);
+            } catch (err) {
+                console.error(err);
+                setName("エラー");
+            }
+        };
+
+        init();
+    }, []);
+
     return (
-        <main className="min-h-screen p-8">
-            <h1 className="text-4xl font-bold mb-8">
+        <main className="p-8">
+            <h1 className="text-3xl font-bold">
                 12球団ドラフト会議
             </h1>
 
-            <div className="flex gap-4">
-                <button className="bg-blue-500 text-white px-4 py-2 rounded">
-                    ルーム作成
-                </button>
-
-                <button className="bg-green-500 text-white px-4 py-2 rounded">
-                    ルーム参加
-                </button>
-            </div>
+            <p className="mt-4">
+                参加者: {name}
+            </p>
         </main>
     );
 }
