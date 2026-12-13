@@ -21,9 +21,15 @@ export default function Home() {
                 const profile = await liff.getProfile();
 
                 setName(profile.displayName);
+
             } catch (err) {
                 console.error(err);
-                setName("エラー");
+
+                if (err instanceof Error) {
+                    setName(err.message);
+                } else {
+                    setName("不明なエラー");
+                }
             }
         };
 
